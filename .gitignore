@@ -1,0 +1,13 @@
+# System Architecture Overrides
+.agy/
+brain_vault/
+CONTEXT_ANCHOR.json
+*.pyc
+__pycache__/
+venv/
+.env
+
+# Execution Workspace Cache
+predator/registry.json
+sandbox/strategy_*.py
+sandbox_*.py
