@@ -6,8 +6,26 @@ CONTEXT_ANCHOR.json
 __pycache__/
 venv/
 .env
+*.env
+*.log
+*.db
+*.db-shm
+*.db-wal
+credentials.json
+*.credentials
 
 # Execution Workspace Cache
 predator/registry.json
 sandbox/strategy_*.py
 sandbox_*.py
+
+# Media server runtime data (config/cache/db/logs, not project source)
+media_services/*/config/
+media_services/*/cache/
+media_services/*/data/
+
+# personal/local-only docs — never publish
+SOVEREIGN_BLUEPRINT.md
+cognitive_middleware_profile.json
+cognitive_middleware_profile.md
+debate_council/substack_strategy_session_july3_2026.md
