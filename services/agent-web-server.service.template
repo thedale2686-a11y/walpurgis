@@ -1,0 +1,14 @@
+[Unit]
+Description=Antigravity Remote Web Chat Interface
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u {{INSTALL_DIR}}/agent_web/server.py
+Restart=always
+RestartSec=5
+WorkingDirectory={{INSTALL_DIR}}/agent_web
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

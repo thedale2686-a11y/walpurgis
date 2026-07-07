@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0d0e12">
+    <title>Antigravity Remote Client</title>
+    
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styling stylesheet link -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Disable Service Worker caching, force unregister any cached workers -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(registrations => {
+          for (let registration of registrations) {
+            registration.unregister().then(success => {
+              if (success) {
+                console.log('Unregistered active service worker.');
+                window.location.reload();
+              }
+            });
+          }
+        });
+      }
+    </script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛸</text></svg>">
+</head>
+<body>
+    <!-- Main Application Wrapper -->
+    <div id="app-container" class="app-container">
+        
+        <!-- Auth Screen (Shown by default) -->
+        <div id="auth-screen" class="auth-screen screen active">
+            <div class="glass-panel auth-card">
+                <div class="auth-header">
+                    <span class="logo-emoji">🛸</span>
+                    <h1>Antigravity</h1>
+                    <p class="subtitle">Secure Remote Access Daemon</p>
+                </div>
+                
+                <form id="login-form" onsubmit="return false;">
+                    <div class="input-group">
+                        <label for="password-input">Enter Access Password</label>
+                        <input type="password" id="password-input" placeholder="••••••••••••" required autocomplete="current-password">
+                    </div>
+                    <div id="auth-error-msg" class="error-msg hidden">Invalid credentials. Please try again.</div>
+                    <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">Authenticate</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Chat Screen (Initially hidden) -->
+        <div id="chat-screen" class="chat-screen screen">
+            <!-- Header bar -->
+            <header class="chat-header glass-panel">
+                <div class="header-left">
+                    <div class="status-indicator-dot online" id="status-indicator"></div>
+                    <div>
+                        <h2 class="title">Antigravity Console</h2>
+                        <p class="server-status" id="server-status-text">Server: Online</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="jarvis-btn" class="btn btn-secondary btn-icon" title="Toggle Jarvis ambient assistant" onclick="toggleJarvis()">
+                        <span class="btn-icon-text" id="jarvis-icon">🤖</span>
+                        <span class="btn-text-full" id="jarvis-label">Jarvis: Off</span>
+                    </button>
+                    <button id="reset-btn" class="btn btn-secondary btn-icon" title="Reset Conversation Context">
+                        <span class="btn-icon-text">🔄</span>
+                        <span class="btn-text-full">Reset Context</span>
+                    </button>
+                    <button id="logout-btn" class="btn btn-danger btn-icon-only" title="Logout">
+                        <span>🚪</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Chat Feed area -->
+            <div class="chat-messages-container" id="chat-messages-container">
+                <!-- Welcome/Intro Message -->
+                <div class="message system-message">
+                    <div class="message-content">
+                        🤖 <strong>Connected to Antigravity CLI Daemon</strong><br>
+                        Type your prompt below to start interacting. Your session will auto-continue previous conversation contexts by default. Use the <strong>Reset Context</strong> button to start a fresh thread.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input control dock -->
+            <div id="image-preview-container" class="image-preview-container hidden"></div>
+            <footer class="chat-input-bar glass-panel">
+                <form id="chat-form" onsubmit="return false;">
+                    <label for="file-upload-input" id="attach-label" class="btn btn-secondary btn-icon-only" title="Attach Image" style="margin-right: 8px; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; padding: 0; flex-shrink: 0; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: var(--text-muted); cursor: pointer;">
+                        📎
+                        <input type="file" id="file-upload-input" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;" accept="image/*">
+                    </label>
+                    <textarea 
+                        id="chat-input" 
+                        placeholder="Ask the agent to write code, run commands, troubleshoot..." 
+                        rows="1" 
+                        required
+                    ></textarea>
+                    <button type="submit" id="send-btn" class="btn btn-primary btn-send" title="Send Message">
+                        <span class="send-icon">➔</span>
+                    </button>
+                </form>
+            </footer>
+        </div>
+        
+    </div>
+
+    <!-- Frontend logic script link -->
+    <script src="app.js"></script>
+</body>
+</html>

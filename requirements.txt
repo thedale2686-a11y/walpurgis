@@ -1,0 +1,10 @@
+flask
+requests
+anthropic
+google-generativeai
+psutil
+watchdog
+playwright
+edge-tts
+beautifulsoup4
+piper-tts

@@ -1,0 +1,7 @@
+# This profile allows bubblewrap to create unprivileged user namespaces.
+abi <abi/4.0>,
+include <tunables/global>
+
+/usr/bin/bwrap flags=(unconfined) {
+  userns,
+}

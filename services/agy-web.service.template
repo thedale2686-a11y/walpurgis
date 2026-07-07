@@ -1,0 +1,11 @@
+[Unit]
+Description=Antigravity Core Chat Web Interface
+After=network.target
+
+[Service]
+ExecStart={{PYTHON_EXEC}} {{INSTALL_DIR}}/core/web_server.py
+Restart=on-failure
+WorkingDirectory={{INSTALL_DIR}}/core
+
+[Install]
+WantedBy=default.target
